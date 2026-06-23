@@ -1,0 +1,36 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model ClothingItem {
+  id           Int      @id @default(autoincrement())
+  // required
+  type         String
+  photo        String
+  // optional
+  color        String?
+  brand        String?
+  occasionTags String?
+  status       ItemStatus @default(AVAILABLE)
+  // 1 = lightest/most breathable, 5 = heaviest/hottest to wear
+  warmthLevel  Int?
+  // a complete outfit on its own (thobe, dress, abaya) vs. a piece that combines with others
+  standalone   Boolean  @default(false)
+  createdAt    DateTime @default(now())
+}
+
+enum ItemStatus {
+  AVAILABLE
+  IN_WASH
+  PACKED
+}
